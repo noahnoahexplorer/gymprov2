@@ -1,0 +1,81 @@
+{
+  "name": "whatsapp-send-message",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-send-message",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "8c0f4c8a-dfa8-4e1c-aa92-bb2b8b17e4c0",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "92ffaf13-4d5e-4d13-a62f-e875f4ee466d"
+    },
+    {
+      "parameters": {
+        "operation": "sendMessage",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "recipientPhoneNumber": "={{ $json.body.phone }}",
+        "messageType": "text",
+        "text": "={{ $json.body.message }}"
+      },
+      "id": "1c8e5f9d-3b4a-4d1e-8a2b-9c7e4f5a6b1c",
+      "name": "WhatsApp Business",
+      "type": "n8n-nodes-base.whatsAppBusiness",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": true,\n  \"message\": \"WhatsApp message sent successfully\",\n  \"executionId\": \"{{ $execution.id }}\",\n  \"timestamp\": \"{{ $now }}\"\n}"
+      },
+      "id": "9f8e7d6c-5b4a-3d2e-1c0b-8a9f7e6d5c4b",
+      "name": "Respond to Webhook", 
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Business",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Business": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
