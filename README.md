@@ -1,231 +1,224 @@
-# 🏋️ GymFlow - Intelligent Gym Management & WhatsApp Automation Platform
+# GymPro v2 - Advanced Gym Management System
 
-**GymFlow** is a comprehensive gym management system with intelligent WhatsApp automation, built with Next.js 15 and powered by Supabase and n8n workflows.
+A comprehensive gym management system with AI-powered customer service, human agent handoff capabilities, and real-time conversation management.
 
-## ✨ Features
-
-### 🤖 **Intelligent WhatsApp Automation**
-- **Real-time WhatsApp integration** via n8n workflows
-- **AI-powered responses** for customer inquiries
-- **WhatsApp-like chat interface** for staff communications
-- **Automated appointment reminders** and confirmations
-- **Message status tracking** (sent, delivered, read)
-
-### 👥 **Customer Management**
-- **Comprehensive customer profiles** with fitness goals and preferences
-- **Conversation history** with WhatsApp integration
-- **Appointment tracking** and management
-- **Membership management** with different tiers
-- **Real-time search and filtering**
-
-### 📊 **Analytics Dashboard**
-- **Real-time metrics** for member engagement
-- **Conversation analytics** and response times
-- **Appointment trends** and booking patterns
-- **Workflow performance** monitoring
-- **Interactive charts** with Recharts
-
-### ⚙️ **Workflow Configuration**
-- **n8n workflow management** directly from the UI
-- **Webhook testing** and monitoring
-- **Automated class bookings** and cancellations
-- **Smart notification system**
-
-## 🚀 Tech Stack
-
-- **Frontend**: Next.js 15 (App Router), React 19, TypeScript
-- **UI Components**: shadcn/ui, Tailwind CSS
-- **Database**: Supabase (PostgreSQL)
-- **Automation**: n8n workflows
-- **Charts**: Recharts
-- **Icons**: Lucide React
-
-## 📋 Prerequisites
-
-- **Node.js 18+** and npm/yarn/pnpm
-- **Supabase account** with PostgreSQL database
-- **n8n instance** (cloud or self-hosted)
-- **WhatsApp Business API** credentials
-
-## ⚡ Quick Start
-
-### 1. **Clone & Install**
-```bash
-git clone https://github.com/noahnoahexplorer/gympro.git
-cd gympro
-npm install
-```
-
-### 2. **Environment Setup**
-Create `.env.local`:
-```env
-# Supabase Configuration
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-
-# n8n Configuration
-N8N_BASE_URL=https://your-n8n-instance.com
-N8N_API_KEY=your_n8n_api_key
-N8N_WEBHOOK_URL=https://your-n8n-instance.com/webhook/whatsapp-send-message
-
-# WhatsApp Business API
-WHATSAPP_PHONE_NUMBER_ID=your_phone_number_id
-WHATSAPP_ACCESS_TOKEN=your_access_token
-```
-
-### 3. **Database Setup**
-Run the SQL scripts in your Supabase SQL editor:
-```bash
-# Run in order:
-scripts/001_initial_schema.sql
-scripts/002_gym_schema_update.sql
-```
-
-### 4. **n8n Workflow Setup**
-1. Import the workflow: `docs/n8n-workflow-whatsapp.json`
-2. Follow the setup guide: `docs/n8n-whatsapp-setup.md`
-3. Configure WhatsApp Business API credentials
-
-### 5. **Start Development**
-```bash
-npm run dev
-```
-
-Visit `http://localhost:3000` 🎉
-
-## 📁 Project Structure
-
-```
-gympro/
-├── app/                     # Next.js App Router
-│   ├── api/                 # API routes
-│   │   ├── n8n/            # n8n integration endpoints
-│   │   └── webhooks/        # Webhook handlers
-│   ├── customers/           # Customer management page
-│   ├── analytics/           # Analytics dashboard
-│   └── configuration/       # Workflow config page
-├── components/              # React components
-│   ├── ui/                  # shadcn/ui components
-│   ├── customer-management.tsx
-│   ├── analytics-dashboard.tsx
-│   └── workflow-configuration.tsx
-├── lib/                     # Utility libraries
-│   ├── supabase.ts         # Supabase client & types
-│   └── n8n-client.ts       # n8n API client
-├── docs/                    # Documentation
-└── scripts/                 # Database scripts
-```
-
-## 🎯 Key Features
-
-### **WhatsApp Chat Interface**
-- Real-time messaging with customers
-- Message status indicators (✓ sent, ✓✓ delivered)
-- AI response integration
-- Chronological message sorting
+## 🚀 **Features**
 
 ### **Customer Management**
-- Comprehensive customer profiles
-- Fitness goals and preferences tracking
-- Appointment history and scheduling
-- Membership tier management
+- 📊 Complete customer profiles with membership tracking
+- 📱 Real-time conversation history
+- 🎛️ AI/Human chat handler toggle
+- 📅 Appointment scheduling and management
+- 🔔 Real-time notifications for new messages
 
-### **Analytics & Insights**
-- Member engagement metrics
-- Conversation response times
-- Appointment booking trends
-- Workflow performance monitoring
+### **AI Agent Integration**
+- 🤖 Intelligent conversation handling via n8n
+- 📋 Automatic appointment booking
+- 🎯 Context-aware responses
+- 🔄 Seamless handoff to human agents
 
-### **n8n Automation**
-- WhatsApp message automation
-- Appointment reminder workflows
-- Class booking notifications
-- Customer data synchronization
+### **Human Agent Dashboard**
+- 👥 Real-time handoff queue management
+- 💬 Live chat interface with customers
+- 📊 Performance metrics and analytics
+- ✅ Session management and completion tracking
 
-## 🔧 Configuration
+### **Advanced Features**
+- 🔄 Real-time data synchronization via Supabase
+- 🎨 Modern, responsive UI with Tailwind CSS
+- 📱 WhatsApp Business API integration
+- 🗓️ Google Calendar integration
+- 🔐 Row-level security (RLS) enabled
 
-### **Supabase Setup**
-1. Create a new Supabase project
-2. Run the database migration scripts
-3. Enable Row Level Security (RLS)
-4. Configure API keys in environment
+## 🛠️ **Tech Stack**
 
-### **n8n Workflows**
-1. Import the provided workflow JSON
-2. Configure WhatsApp Business API
-3. Set up webhook URLs
-4. Test the automation flows
+- **Frontend**: Next.js 14, React 18, TypeScript
+- **Styling**: Tailwind CSS, shadcn/ui components
+- **Database**: Supabase (PostgreSQL)
+- **Real-time**: Supabase Realtime subscriptions
+- **Automation**: n8n workflow automation
+- **Communication**: WhatsApp Business API
+- **Calendar**: Google Calendar API
 
-### **WhatsApp Business API**
-1. Create a WhatsApp Business account
-2. Get Phone Number ID and Access Token
-3. Configure webhook endpoints
-4. Test message sending
+## 📋 **Prerequisites**
 
-## 🚀 Deployment
+- Node.js 18+ 
+- npm/yarn/pnpm
+- Supabase account and project
+- n8n instance (local or cloud)
+- WhatsApp Business API access
+
+## 🚀 **Quick Start**
+
+### **1. Clone Repository**
+```bash
+git clone https://github.com/noahnoahexplorer/gymprov2.git
+cd gymprov2
+```
+
+### **2. Install Dependencies**
+```bash
+npm install --legacy-peer-deps
+# or
+yarn install
+# or 
+pnpm install
+```
+
+### **3. Environment Setup**
+Create `.env.local` file:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+N8N_OUTBOUND_MESSAGE_WEBHOOK_URL=http://localhost:5678/webhook/send-whatsapp-message
+```
+
+### **4. Database Setup**
+Run the following SQL scripts in your Supabase SQL Editor:
+
+1. `scripts/001_initial_schema.sql` - Base tables
+2. `scripts/002_additional_features.sql` - Enhanced features  
+3. `scripts/003_agent_handoff_schema.sql` - Human handoff system
+4. `scripts/004_add_chat_handler_column.sql` - Chat handler toggle
+
+### **5. Start Development Server**
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+```
+
+Visit `http://localhost:3000`
+
+## 🗂️ **Project Structure**
+
+```
+gymprov2/
+├── app/                    # Next.js app directory
+│   ├── agents/            # Agent dashboard page
+│   ├── customers/         # Customer management page
+│   ├── api/               # API routes
+│   │   └── handoffs/      # Handoff management APIs
+│   ├── globals.css        # Global styles
+│   └── layout.tsx         # Root layout
+├── components/            # React components
+│   ├── ui/               # shadcn/ui components
+│   ├── agent-dashboard.tsx
+│   ├── customer-management.tsx
+│   └── sidebar.tsx
+├── lib/                  # Utilities and configurations
+│   ├── supabase.ts       # Supabase client and types
+│   └── utils.ts          # Helper functions
+├── scripts/              # Database migration scripts
+└── docs/                 # Documentation
+```
+
+## 📱 **Pages Overview**
+
+### **Dashboard** (`/`)
+- System overview and statistics
+- Quick access to all features
+
+### **Members** (`/customers`)
+- Customer list and search
+- Individual customer profiles
+- Conversation history with AI responses
+- Chat handler toggle (AI ↔ Human)
+- Appointment management
+
+### **Agent Dashboard** (`/agents`)
+- Real-time handoff queue
+- Live chat with customers
+- Session management
+- Performance metrics
+
+## 🔧 **n8n Workflow Configuration**
+
+### **Required Workflows**
+
+1. **WhatsApp Inbound Messages**
+   - Webhook trigger for incoming messages
+   - Customer lookup/creation
+   - Chat handler routing (AI vs Human)
+   - AI agent processing or handoff creation
+
+2. **Outbound Message Sending**
+   - Webhook: `/webhook/send-whatsapp-message`
+   - WhatsApp Business API integration
+   - Message status tracking
+
+3. **AI Agent Processing**
+   - Customer context analysis
+   - Available services/trainers lookup
+   - Google Calendar integration
+   - Appointment creation
+
+## 📊 **Database Schema**
+
+### **Key Tables**
+- `customers` - Customer profiles and chat handler settings
+- `conversations` - Message history with AI responses
+- `appointments` - Booking management
+- `agent_handoffs` - Human agent queue
+- `handoff_messages` - Agent-customer communication
+- `trainers` - Staff management
+
+## 🎛️ **Chat Handler System**
+
+Each customer has a `chat_handler` setting:
+- `'ai_agent'` - Messages routed to AI (default)
+- `'human'` - Messages create handoff requests
+
+Toggle easily in the Members page customer profile.
+
+## 🔄 **Real-time Features**
+
+- **Live Conversations**: Instant message updates
+- **Agent Notifications**: Real-time handoff alerts  
+- **Status Changes**: Live appointment and session updates
+- **Customer Activity**: Immediate interaction tracking
+
+## 🚀 **Deployment**
 
 ### **Vercel (Recommended)**
-1. Connect your GitHub repository
-2. Add environment variables
-3. Deploy with zero configuration
+1. Connect GitHub repository to Vercel
+2. Configure environment variables
+3. Deploy automatically on push
 
 ### **Other Platforms**
-- **Netlify**: Build command `npm run build`
-- **Railway**: Automatic deployment from GitHub
-- **Docker**: Use provided Dockerfile
+- Build: `npm run build`
+- Start: `npm start`
+- Configure environment variables on your platform
 
-## 🛠️ Development
+## 📖 **Documentation**
 
-### **Available Scripts**
-```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run start        # Start production server
-npm run lint         # Run ESLint
-npm run type-check   # TypeScript type checking
-```
+Detailed documentation available in `/docs/`:
+- `MEMBERS_PAGE_DOCUMENTATION.md` - Members page features
+- `AI_AGENT_SYSTEM_PROMPT.md` - AI agent configuration
+- `CHAT_HANDLER_SYSTEM.md` - Chat routing system
+- `N8N_*.md` - n8n workflow guides
 
-### **Database Migrations**
-```sql
--- Add new migrations to scripts/ directory
--- Run in Supabase SQL editor
--- Update TypeScript types in lib/supabase.ts
-```
-
-## 🔐 Security
-
-- **Environment variables** for sensitive data
-- **Supabase Row Level Security** enabled
-- **API key validation** for n8n endpoints
-- **Input sanitization** for all user data
-
-## 📖 Documentation
-
-- **[n8n WhatsApp Setup Guide](docs/n8n-whatsapp-setup.md)** - Complete setup instructions
-- **[Workflow JSON](docs/n8n-workflow-whatsapp.json)** - Importable n8n workflow
-- **[Database Schema](scripts/)** - SQL migration scripts
-
-## 🤝 Contributing
+## 🤝 **Contributing**
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
 
-## 📄 License
+## 📜 **License**
 
-This project is licensed under the MIT License.
+This project is proprietary software. All rights reserved.
 
-## 🆘 Support
+## 🆘 **Support**
 
 For support and questions:
-- **GitHub Issues**: Report bugs and feature requests
-- **Documentation**: Check the `/docs` directory
-- **n8n Community**: For workflow-related questions
+- Create an issue in the GitHub repository
+- Check the documentation in `/docs/`
+- Review the example configurations
 
 ---
 
-**Made with ❤️ for the fitness community**
-
-*Transform your gym management with intelligent automation! 🚀*
+**Built with ❤️ for modern gym management**
